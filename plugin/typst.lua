@@ -8,14 +8,30 @@ vim.pack.add({
   { src = "https://github.com/chomosuke/typst-preview.nvim", version = vim.version.range("1") },
 })
 
-local preview_host = vim.fn.system("hostname -I"):match("^%S+") or "127.0.0.1"
+local LOOPBACK_ADDRESS = "127.0.0.1"
+
+---The preview server binds to one address for its whole lifetime,
+---so a stale address after a network change silently kills the connection.
+---@return string
+local function resolve_preview_host()
+  local has_graphical_session = vim.env.DISPLAY ~= nil or vim.env.WAYLAND_DISPLAY ~= nil
+  if has_graphical_session then
+    return LOOPBACK_ADDRESS
+  end
+  local route_to_internet = vim.fn.system({ "ip", "-4", "route", "get", "1.1.1.1" })
+  return route_to_internet:match("src (%S+)") or LOOPBACK_ADDRESS
+end
+
+local function refresh_preview_host()
+  require("typst-preview.config").opts.host = resolve_preview_host()
+end
 
 require("typst-preview").setup({
   dependencies_bin = { ["tinymist"] = "tinymist" },
   get_main_file = function(path)
     return require("utils.typst").get_main_typ(path) or path
   end,
-  host = preview_host,
+  host = resolve_preview_host(),
 })
 
 vim.api.nvim_create_user_command("TypstSetMain", function()
@@ -38,6 +54,9 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.keymap.set("n", "<leader>pp", "<cmd>TypstPreviewToggle<cr>", { desc = "Toggle preview" })
+vim.keymap.set("n", "<leader>pp", function()
+  refresh_preview_host()
+  vim.cmd.TypstPreviewToggle()
+end, { desc = "Toggle preview" })
 vim.keymap.set("n", "<leader>ps", "<cmd>TypstPreviewSyncCursor<cr>", { desc = "Sync preview to cursor" })
 vim.keymap.set("n", "<leader>pf", "<cmd>TypstSetMain<cr>", { desc = "Set file as Typst main" })
