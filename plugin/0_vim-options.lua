@@ -33,7 +33,9 @@ vim.keymap.set("n", "zg", function()
   local spellfile = vim.o.spellfile
   if spellfile and vim.fn.filereadable(spellfile) == 1 then
     local lines = vim.fn.readfile(spellfile)
-    table.sort(lines, function(a, b) return a:lower() < b:lower() end)
+    table.sort(lines, function(a, b)
+      return a:lower() < b:lower()
+    end)
     vim.fn.writefile(lines, spellfile)
   end
 end, { desc = "Add word to spellfile and sort" })
