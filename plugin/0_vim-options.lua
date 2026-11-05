@@ -70,6 +70,16 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
+-- Reload buffers changed on disk by other programs
+vim.api.nvim_create_autocmd({ "FocusGained", "BufEnter", "CursorHold" }, {
+  group = vim.api.nvim_create_augroup("ReloadExternalChanges", { clear = true }),
+  callback = function()
+    if vim.fn.mode() ~= "c" then
+      vim.cmd("checktime")
+    end
+  end,
+})
+
 -- Open help files in new tab
 vim.api.nvim_create_autocmd("BufEnter", {
   pattern = "*.txt",
