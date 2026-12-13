@@ -167,8 +167,9 @@
       "src": "https://github.com/christoomey/vim-tmux-navigator"
     },
     "vim-tpipeline": {
-      "rev": "2b09c3d3e8f57660e8273083f119d7d3e59a2e1f",
-      "src": "https://github.com/vimpostor/vim-tpipeline"
+      "rev": "35df89424f25fbd32b6e2ff23b983cca553e14c6",
+      "src": "https://github.com/tun43p/vim-tpipeline",
+      "version": "'35df89424f25fbd32b6e2ff23b983cca553e14c6'"
     },
     "vimtex": {
       "rev": "6a46014652b57e62b7b40417ccd1f3214496d0c8",

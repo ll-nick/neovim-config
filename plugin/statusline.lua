@@ -41,7 +41,12 @@ end
 vim.g.tpipeline_autoembed = 0
 
 vim.pack.add({
-  "https://github.com/vimpostor/vim-tpipeline",
+  -- Neovim 0.13 rejects tpipeline's fillchar; switch back once this PR is merged:
+  -- https://github.com/vimpostor/vim-tpipeline/pull/81
+  {
+    src = "https://github.com/tun43p/vim-tpipeline",
+    version = "35df89424f25fbd32b6e2ff23b983cca553e14c6",
+  },
   "https://github.com/nvim-lualine/lualine.nvim",
 })
 
